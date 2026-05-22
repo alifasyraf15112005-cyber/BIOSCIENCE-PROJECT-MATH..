@@ -1,0 +1,269 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bioprocess Derivative Simulator - Agro Product Technology</title>
+    <!-- Chart.js CDN for interactive visualization -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Tailwind CSS for clean modern styling -->
+    <script src="https://cdn.jsdelivr.net/tailwindui/3.4.1/tailwind.min.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen p-4 md:p-8">
+
+    <div class="max-w-6xl mx-auto bg-white rounded-2xl shadow-xl overflow-hidden border border-slate-100">
+        <!-- Header -->
+        <div class="bg-gradient-to-r from-emerald-700 to-teal-600 p-6 text-white">
+            <span class="bg-emerald-500/30 text-emerald-100 text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
+                SFP: Agro Product Technology Simulation
+            </span>
+            <h1 class="text-2xl md:text-3xl font-extrabold mt-2">Downstream Palm Oil Processing Derivative Analyzer</h1>
+            <p class="text-emerald-100 text-sm mt-1">Interactive single-file application modeling industrial oil extraction velocity metrics.</p>
+        </div>
+
+        <!-- Content Splitter -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-0">
+            
+            <!-- Left Panel: Context & Math formulas -->
+            <div class="lg:col-span-5 p-6 bg-slate-50/50 border-r border-slate-100 flex flex-col justify-between space-y-6">
+                <div>
+                    <h2 class="text-lg font-bold text-slate-900 border-b pb-2 mb-3">1. The Agro-Bioscience Context</h2>
+                    <p class="text-sm leading-relaxed text-slate-600">
+                        During downstream milling operations of Malaysian <em>Elaeis guineensis</em> (Oil Palm), 
+                        Fresh Fruit Bunches (FFB) undergo mechanical digestion and thermal pressing. This system measures 
+                        the cumulative oil yield extracted over a 60-minute processing run.
+                    </p>
+                    <div class="mt-3 text-xs bg-amber-50 text-amber-800 p-3 rounded-lg border border-amber-200">
+                        <strong>Reference Context:</strong> Mathematical models adapted from Malaysian Palm Oil Board (MPOB) processing efficiency paradigms and industrial automation standards for extraction optimization.
+                    </div>
+                </div>
+
+                <div class="space-y-4">
+                    <h2 class="text-lg font-bold text-slate-900 border-b pb-2">2. Mathematical Formulation</h2>
+                    
+                    <!-- Cumulative function -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                        <span class="text-xs font-semibold text-emerald-700 block mb-1">Cumulative Yield Function: f(x)</span>
+                        <div class="font-mono text-center text-sm font-bold my-2 bg-slate-50 p-2 rounded">
+                            f(x) = L / (1 + e<sup>-k(x - x₀)</sup>)
+                        </div>
+                        <p class="text-xs text-slate-500">Yield of crude palm oil ($L/\text{MT}$) at processing minute $x$.</p>
+                    </div>
+
+                    <!-- Derivative function -->
+                    <div class="bg-white p-4 rounded-xl border border-slate-200 shadow-sm">
+                        <span class="text-xs font-semibold text-teal-700 block mb-1">Instantaneous Extraction Rate: f'(x)</span>
+                        <div class="font-mono text-center text-sm font-bold my-2 bg-slate-50 p-2 rounded">
+                            f'(x) = [L · k · e<sup>-k(x - x₀)</sup>] / (1 + e<sup>-k(x - x₀)</sup>)<sup>2</sup>
+                        </div>
+                        <p class="text-xs text-slate-500">The derivative value representing the speed of extraction ($L/\text{MT}\cdot\text{min}$).</p>
+                    </div>
+                </div>
+
+                <!-- Parameters list -->
+                <div class="bg-slate-800 text-slate-200 p-4 rounded-xl text-xs space-y-1">
+                    <span class="font-bold text-slate-400 block mb-1">Model Constants (Industrial Baseline):</span>
+                    <div>• <strong>L (Carrying Capacity):</strong> 240.0 Liters/Metric Ton</div>
+                    <div>• <strong>k (Growth Rate Constant):</strong> 0.18</div>
+                    <div>• <strong>x₀ (Max Velocity Inflection Point):</strong> Minute 25.0</div>
+                </div>
+            </div>
+
+            <!-- Right Panel: Graph and Real-time Calculations -->
+            <div class="lg:col-span-7 p-6 flex flex-col justify-between">
+                <div>
+                    <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
+                        <h2 class="text-lg font-bold text-slate-900">3. Interactive Processing Matrix Curve</h2>
+                        <span class="text-xs bg-slate-100 text-slate-600 font-medium px-2 py-1 rounded mt-1 sm:mt-0">
+                            💡 Click anywhere on the line to run calculus calculations
+                        </span>
+                    </div>
+                    
+                    <!-- Chart Wrapper -->
+                    <div class="relative w-full h-[320px] md:h-[380px] bg-white rounded-xl p-2 border border-slate-100">
+                        <canvas id="yieldChart"></canvas>
+                    </div>
+                </div>
+
+                <!-- Dynamic Calculation Output Box -->
+                <div id="resultBox" class="mt-6 p-5 bg-gradient-to-br from-slate-900 to-slate-800 text-white rounded-xl shadow-inner transition-all duration-300 transform scale-100">
+                    <div class="flex justify-between items-center border-b border-slate-700 pb-2 mb-3">
+                        <span class="text-xs font-bold uppercase tracking-wider text-teal-400">Calculus Processing Output</span>
+                        <span id="outputTime" class="text-sm font-mono bg-slate-700/50 px-2 py-0.5 rounded text-white">Select a point on the line graph above</span>
+                    </div>
+                    
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-3">
+                        <div>
+                            <span class="text-slate-400 text-xs block">Cumulative Harvest Yield f(x):</span>
+                            <div id="outputValue" class="text-xl font-extrabold text-white">--</div>
+                        </div>
+                        <div>
+                            <span class="text-teal-400 text-xs block font-semibold">Instantaneous Extraction Speed f'(x):</span>
+                            <div id="outputDerivative" class="text-xl font-extrabold text-teal-300">--</div>
+                        </div>
+                    </div>
+
+                    <div>
+                        <span class="text-slate-400 text-xs block mb-1">What this means in the factory (Layman Analysis):</span>
+                        <p id="outputLayman" class="text-sm text-slate-200 italic leading-relaxed">
+                            Click on any node along the graph plot line. The application will compute the exact derivative at that point and interpret the rate changes instantly.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripting Infrastructure Logic -->
+    <script>
+        // Constants for the agro-product model matrix
+        const L = 240.0;
+        const k = 0.18;
+        const x0 = 25.0;
+
+        // Mathematical Functions
+        function f(x) {
+            return L / (1 + Math.exp(-k * (x - x0)));
+        }
+
+        function fPrime(x) {
+            const expTerm = Math.exp(-k * (x - x0));
+            const denominator = Math.pow(1 + expTerm, 2);
+            return (L * k * expTerm) / denominator;
+        }
+
+        // Generate data coordinates for the graph (0 to 60 minutes)
+        const labels = [];
+        const yieldData = [];
+        const derivativeData = [];
+
+        for (let m = 0; m <= 60; m += 2) {
+            labels.push(m);
+            yieldData.push(parseFloat(f(m).toFixed(2)));
+            derivativeData.push(parseFloat(fPrime(m).toFixed(2)));
+        }
+
+        // Initialize Chart.js configuration
+        const ctx = document.getElementById('yieldChart').getContext('2d');
+        const yieldChart = new Chart(ctx, {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: 'Cumulative Oil Yield f(x) [L/MT]',
+                        data: yieldData,
+                        borderColor: '#059669', // Emerald 600
+                        backgroundColor: 'rgba(5, 150, 105, 0.05)',
+                        borderWidth: 3,
+                        tension: 0.2,
+                        yAxisID: 'yCumulative',
+                        fill: true,
+                        pointHoverRadius: 8,
+                        pointHoverBackgroundColor: '#059669'
+                    },
+                    {
+                        label: "Extraction Velocity f'(x) [L/MT·min]",
+                        data: derivativeData,
+                        borderColor: '#06b6d4', // Cyan 500
+                        borderWidth: 2,
+                        borderDash: [5, 5],
+                        tension: 0.2,
+                        yAxisID: 'yDerivative',
+                        pointHoverRadius: 8,
+                        pointHoverBackgroundColor: '#06b6d4'
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: {
+                    mode: 'index',
+                    intersect: false,
+                },
+                plugins: {
+                    legend: {
+                        position: 'top',
+                        labels: { boxWidth: 15, font: { size: 11 } }
+                    },
+                    tooltip: {
+                        callbacks: {
+                            footer: (tooltipItems) => {
+                                return 'Click point to calculate exact derivative metrics';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    x: {
+                        title: { display: true, text: 'Processing Operation Duration (Minutes)', font: { weight: 'bold' } }
+                    },
+                    yCumulative: {
+                        type: 'linear',
+                        display: true,
+                        position: 'left',
+                        title: { display: true, text: 'Cumulative Yield (Liters per MT)', font: { weight: 'bold', color: '#059669' } },
+                        min: 0,
+                        max: 260
+                    },
+                    yDerivative: {
+                        type: 'linear',
+                        display: true,
+                        position: 'right',
+                        title: { display: true, text: 'Extraction Rate (Liters / MT · min)', font: { weight: 'bold', color: '#06b6d4' } },
+                        min: 0,
+                        max: 15,
+                        grid: { drawOnChartArea: false } // Avoid secondary grid clutter
+                    }
+                },
+                onClick: (e) => {
+                    const points = yieldChart.getElementsAtEventForMode(e, 'index', { intersect: false }, true);
+                    if (points.length > 0) {
+                        const index = points[0].index;
+                        const minuteValue = labels[index];
+                        updateCalculationDisplay(minuteValue);
+                    }
+                }
+            }
+        });
+
+        // Business logic function to process display outputs based on derivatives
+        function updateCalculationDisplay(minute) {
+            const currentYield = f(minute);
+            const currentRate = fPrime(minute);
+            
+            document.getElementById('outputTime').innerText = `Timestamp: Minute ${minute}`;
+            document.getElementById('outputValue').innerText = `${currentYield.toFixed(2)} Liters / MT`;
+            document.getElementById('outputDerivative').innerText = `+${currentRate.toFixed(2)} L / MT · min`;
+            
+            let explanation = "";
+            
+            if (minute < 15) {
+                explanation = `Early induction phase. The machinery is heating up, and plant tissue cells are just starting to rupture. Notice that the derivative value is small but growing (${currentRate.toFixed(2)} L/MT·min), meaning your oil outflow speed is picking up acceleration momentum.`;
+            } else if (minute >= 15 && minute <= 32) {
+                explanation = `Peak efficiency zone! The derivative reaches its maximum value near Minute 25. Plant cellular structure is fully unraveled, causing oil to cascade out at maximum performance velocity. This is the structural core of your processing efficiency window.`;
+            } else if (minute > 32 && minute <= 48) {
+                explanation = `Diminishing returns phase. The cumulative total yield line is leveling off because most accessible oil matrix paths have already been emptied. The derivative value dropped significantly because the processing velocity is running out of active product material.`;
+            } else {
+                explanation = `Terminal flatlining zone. The derivative approaches zero (~${currentRate.toFixed(2)} L/MT·min). Keeping the oil in the extractor at this point burns energy without increasing recovery volume, risking product burning or high thermal oxidation defects.`;
+            }
+            
+            document.getElementById('outputLayman').innerText = explanation;
+            
+            // Subtle flash highlight effect to show reactive updates
+            const box = document.getElementById('resultBox');
+            box.classList.remove('scale-100');
+            box.classList.add('scale-[1.01]');
+            setTimeout(() => {
+                box.classList.remove('scale-[1.01]');
+                box.classList.add('scale-100');
+            }, 150);
+        }
+    </script>
+</body>
+</html>
